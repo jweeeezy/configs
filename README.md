@@ -7,7 +7,6 @@ This repository contains various templates, tools and configs for my workflow.
 | Directory          | Description                                                |
 |--------------------|------------------------------------------------------------|
 | cheatsheets/       | self-made cheatsheets of various types                     |
-| docker-setups/     | self-made docker images of various types                   |
 | dotfiles/          | self-made dot files of various types                       |
 | project-templates/ | self-made project templates that can be inserted via alias |
 | tools/             | self-made tools that can automate various tasks            |
@@ -15,7 +14,7 @@ This repository contains various templates, tools and configs for my workflow.
 
 ## Prerequisites
 
-* Linux (tested on WSL2, Ubuntu 22.04. & Ubuntu 24.04)
+* Linux (tested on WSL2: Ubuntu 22.04., Ubuntu 24.04, Ubuntu 26.04)
 * GNU Make
 * Bash
 
