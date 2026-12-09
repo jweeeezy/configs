@@ -98,7 +98,7 @@ fi
 # -----------------------------------------------------------------------------
 
 # Variable for different use cases
-WORKING_DIRS=("$HOME/iss" "$HOME/private" "$HOME/configs")
+WORKING_DIRS=("$HOME/work" "$HOME/private" "$HOME/configs")
 
 # Function to prepend a directory to PATH if it exists and isn't already in PATH
 add_to_path() {
@@ -208,7 +208,7 @@ if [[ -z "${SKIP_SSH_KEY_LOADING:-}" ]]; then
 
     echo "Connect SSH Agent Keys ..."
     ssh-add ~/.ssh/github/id_rsa
-    ssh-add ~/.ssh/iss/id_rsa
+    ssh-add ~/.ssh/work/id_rsa
     echo
 fi
 

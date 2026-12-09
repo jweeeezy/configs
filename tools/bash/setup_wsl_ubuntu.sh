@@ -36,11 +36,15 @@ cd ~/.vim/bundle \
 
 # Generate ssh Key for Github
 echo "Generating SSH Key for Github Authorization..."
-mkdir -p ~/.ssh/github/
 read -rp "Enter your Github Mail address: " mail_address
 ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/github
 
-# Install Node Version Manager
+# Generate ssh Key for Work
+echo "Generating SSH Key for Github Authorization..."
+read -rp "Enter your Work Mail address: " mail_address
+ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/work
+
+# Install Node Version Manager and latest node
 echo "Installing Node Version Manager..."
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
@@ -52,12 +56,13 @@ nvm install --lts
 
 # Install pipx
 echo "Installing Pipx..."
-python3 -m pip install --user pipx
-python3 -m pipx ensurepath
+sudo apt install pipx
+pipx ensurepath
 # shellcheck source=dotfiles/.bashrc
 source ~/.bashrc || true
 
-# Install Ruff + Pylsp
-echo "Installing Pylsp + Ruff Plugin ..."
-pipx install python-lsp-server
-pipx inject python-lsp-server python-lsp-ruff
+# Install uv + Ruff + Pylsp
+echo "Installing uv ..."
+pipx install uv
+
+echo "Check out lsp.vim for additional dependencies!"
