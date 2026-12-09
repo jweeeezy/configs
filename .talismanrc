@@ -1,6 +1,6 @@
 fileignoreconfig:
 - filename: dotfiles/.bashrc
-  checksum: 75ec4ed74dc75c48d10191481eee3a915d9948c0c4c4b39b14b3ff8c43fe2c8b
+  checksum: 5baac5c0906f6f9c08dfb9b8842f6b05496c04fb54f459121a447ddf91791958
 - filename: dotfiles/.bash_profile
   checksum: f1f0b216e72012ebe77098e7bf1268b3b8459fb11926cc6e2407357a7a0ba5e8
 - filename: dotfiles/.envrc

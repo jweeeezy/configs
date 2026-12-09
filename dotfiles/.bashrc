@@ -208,7 +208,7 @@ if [[ -z "${SKIP_SSH_KEY_LOADING:-}" ]]; then
 
     echo "Connect SSH Agent Keys ..."
     ssh-add ~/.ssh/github/id_rsa
-    ssh-add ~/.ssh/iss/id_rsa
+    ssh-add ~/.ssh/work/id_rsa
     echo
 fi
 
