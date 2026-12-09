@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
 
 files=$(find . -type f -name '*:Zone.Identifier')
 
