@@ -31,7 +31,8 @@ install:
 	@sudo ln -sf $(HOME)/configs/tools/bash/insert_template_project.sh /usr/local/bin/insert_template_project.sh
 	@echo "Installing Remove Credentials from Bash History Tool (needs sudo authorization) ..."
 	@sudo ln -sf $(HOME)/configs/tools/bash/remove_credentials_from_bash_history.sh /usr/local/bin/remove_credentials_from_bash_history.sh
-
+	@echo "Installing Remove Zone Identifiers Tool (needs sudo authorization) ..."
+	@sudo ln -sf $(HOME)/configs/tools/bash/remove-zone-identifier-files.sh* /usr/local/bin/remove-zone-identifier-files.sh*
 
 # Development Targets
 
