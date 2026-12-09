@@ -4,7 +4,7 @@ fileignoreconfig:
 - filename: dotfiles/.bash_profile
   checksum: f1f0b216e72012ebe77098e7bf1268b3b8459fb11926cc6e2407357a7a0ba5e8
 - filename: dotfiles/.envrc
-  checksum: ba655949359351d8fb8983fe29f3c9a6ffa689144e2549b0e098679ecc1d8326
+  checksum: b2a2a72d9f82713c066fd2e9b9d2e7f207d83a3a239fd8404c301168cd8cea2a
 - filename: tools/bash/envrcrypt.sh
   checksum: 5b095bf909ab5f487e0e1644aac3932df78f7b454107cea94f57a486db5e395d
 - filename: tools/bash/check_git_statuses.sh
