@@ -36,13 +36,11 @@ cd ~/.vim/bundle \
 
 # Generate ssh Key for Github
 echo "Generating SSH Key for Github Authorization..."
-mkdir -p ~/.ssh/github/
 read -rp "Enter your Github Mail address: " mail_address
 ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/github
 
 # Generate ssh Key for Work
 echo "Generating SSH Key for Github Authorization..."
-mkdir -p ~/.ssh/github/
 read -rp "Enter your Work Mail address: " mail_address
 ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/work
 
@@ -58,8 +56,8 @@ nvm install --lts
 
 # Install pipx
 echo "Installing Pipx..."
-python3 -m pip install --user pipx
-python3 -m pipx ensurepath
+sudo apt install pipx
+pipx ensurepath
 # shellcheck source=dotfiles/.bashrc
 source ~/.bashrc || true
 

@@ -1,4 +1,4 @@
-WORKING_DIRS="$HOME/iss $HOME/private $HOME/configs"
+WORKING_DIRS="$HOME/work $HOME/private $HOME/configs"
 
 if [[ -z "${SKIP_CHECK_GIT_STATUSES:-}" ]]; then
     echo "Git Repositories Status Report:"
