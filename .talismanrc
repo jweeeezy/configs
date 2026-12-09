@@ -9,3 +9,5 @@ fileignoreconfig:
   checksum: 5b095bf909ab5f487e0e1644aac3932df78f7b454107cea94f57a486db5e395d
 - filename: tools/bash/check_git_statuses.sh
   checksum: 56ac4da3b3536a2f577eae92c2e25bf11bddc3d21b673c6ad7cd3d4cfb5895bc
+- filename: tools/bash/setup_wsl_ubuntu.sh
+  checksum: 56ac4da3b3536a2f577eae92c2e25bf11bddc3d21b673c6ad7cd3d4cfb5895bc
