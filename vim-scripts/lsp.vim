@@ -171,43 +171,21 @@ let g:lsp_preview_keep_focus                           = 0
 let g:lsp_log_verbose                                  = 0
 let g:lsp_log_file                                     = expand('~/.vim-lsp.log')
 
-let g:lsp_settings = {
-            \ 'pylsp': {
-            \   'configurationSources': ['flake8'],
-            \   'plugins': {
-            \     'ruff': { 'enabled': v:true },
-            \     'flake8': { 'enabled': v:true }
-            \   }
-            \ },
-            \ 'ruff': {
-            \   'disabled': 1
-            \ },
-            \}
+autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
+            \ 'name': 'buffer',
+            \ 'allowlist': ['*'],
+            \ 'completor': function('asyncomplete#sources#buffer#completor'),
+            \ 'config': {
+            \    'max_buffer_size': 100000,
+            \  },
+            \ }))
 
-" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
-"             \ 'name': 'buffer',
-"             \ 'allowlist': ['*'],
-"             \ 'completor': function('asyncomplete#sources#buffer#completor'),
-"             \ 'config': {
-"             \    'max_buffer_size': 100000,
-"             \  },
-"             \ }))
-
-" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#file#get_source_options({
-"             \ 'name': 'file',
-"             \ 'allowlist': ['*'],
-"             \ 'priority': 10,
-"             \ 'completor': function('asyncomplete#sources#file#completor')
-"             \ }))
-
-" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#omni#get_source_options({
-"             \ 'name': 'omni',
-"             \ 'allowlist': ['*'],
-"             \ 'completor': function('asyncomplete#sources#omni#completor'),
-"             \ 'config': {
-"             \   'show_source_kind': 1,
-"             \ },
-"             \ }))
+autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#file#get_source_options({
+            \ 'name': 'file',
+            \ 'allowlist': ['*'],
+            \ 'priority': 10,
+            \ 'completor': function('asyncomplete#sources#file#completor')
+            \ }))
 
 let g:navigation_state_index = 0
 let g:navigation_states = ['Buffer', 'Location', 'Colorscheme', 'Quickfix']
