@@ -10,52 +10,54 @@ set rtp+=~/.vim/bundle/Vundle.vim
 
 call vundle#begin('~/.vim/plugged')
 
-    " Fuzzy Finder
-    Plugin 'junegunn/fzf', { 'do': { -> fzf#install() } }
-    Plugin 'junegunn/fzf.vim'
+" Fuzzy Finder
+Plugin 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plugin 'junegunn/fzf.vim'
 
-    " Ctrlsf Keyword Search
-    Plugin 'dyng/ctrlsf.vim'
+" Ctrlsf Keyword Search
+Plugin 'dyng/ctrlsf.vim'
 
-    " Nerdtree File System Explorer
-    Plugin 'preservim/nerdtree'
+" Nerdtree File System Explorer
+Plugin 'preservim/nerdtree'
 
-    " Vim LSP
-    " See LSP variables for additional setup
-    " Editorconfig vim support comes bundled with Vim 9
-    " Hint: change in ~/.vim/plugged/vim-lsp/autoload/lsp.vim:
-    " 'snippetSupport': v:true
-    Plugin 'prabirshrestha/vim-lsp'
-    Plugin 'mattn/vim-lsp-settings'
-    Plugin 'prabirshrestha/asyncomplete.vim'
-    Plugin 'prabirshrestha/asyncomplete-lsp.vim'
-    Plugin 'prabirshrestha/asyncomplete-file.vim'
-    Plugin 'yami-beta/asyncomplete-omni.vim'
-    Plugin 'prabirshrestha/asyncomplete-buffer.vim'
+" Vim LSP
+" See LSP variables for additional setup
+" Editorconfig vim support comes bundled with Vim 9
+" Hint: change in ~/.vim/plugged/vim-lsp/autoload/lsp.vim:
+" 'snippetSupport': v:true
+Plugin 'prabirshrestha/vim-lsp'
+Plugin 'mattn/vim-lsp-settings'
+Plugin 'prabirshrestha/asyncomplete.vim'
+Plugin 'prabirshrestha/asyncomplete-lsp.vim'
+Plugin 'prabirshrestha/asyncomplete-file.vim'
+Plugin 'yami-beta/asyncomplete-omni.vim'
+Plugin 'prabirshrestha/asyncomplete-buffer.vim'
 
-    " GoYo Window Focus Tool (Zen Mode)
-    Plugin 'junegunn/goyo.vim'
+" GoYo Window Focus Tool (Zen Mode)
+Plugin 'junegunn/goyo.vim'
 
-    " File formatter
-    Plugin 'AndrewRadev/tagalong.vim'
-    Plugin 'rstacruz/vim-closer'
-    Plugin 'alvan/vim-closetag'
+" File formatter
+Plugin 'AndrewRadev/tagalong.vim'
+Plugin 'rstacruz/vim-closer'
+Plugin 'alvan/vim-closetag'
 
-    " Colorschemes
-    Plugin 'liuchengxu/space-vim-dark'
-    Plugin 'romainl/Apprentice'
-    Plugin 'morhetz/gruvbox'
-    Plugin 'cocopon/iceberg.vim'
-    Plugin 'tomasr/molokai'
-    Plugin 'ayu-theme/ayu-vim'
-    Plugin 'aditya-azad/candle-grey'
-    Plugin 'haishanh/night-owl.vim'
-    Plugin 'sts10/vim-pink-moon'
-    Plugin 'joshdick/onedark.vim'
+" Colorschemes
+Plugin 'liuchengxu/space-vim-dark'
+Plugin 'romainl/Apprentice'
+Plugin 'morhetz/gruvbox'
+Plugin 'cocopon/iceberg.vim'
+Plugin 'tomasr/molokai'
+Plugin 'ayu-theme/ayu-vim'
+Plugin 'aditya-azad/candle-grey'
+Plugin 'haishanh/night-owl.vim'
+Plugin 'sts10/vim-pink-moon'
+Plugin 'joshdick/onedark.vim'
+Plugin 'vinitkumar/oscura-vim'
+Plugin 'tomasiser/vim-code-dark'
 
-    Plugin 'iamcco/markdown-preview.nvim'
-    " Hint: needs yarn
-    " Hint: :call 'mkdp#util#install()'
+Plugin 'iamcco/markdown-preview.nvim'
+" Hint: needs yarn
+" Hint: :call 'mkdp#util#install()'
 
 call vundle#end()
 
@@ -64,6 +66,8 @@ filetype plugin indent on
 " ----- Global Settings ----
 
 syntax enable
+
+set background=dark
 
 set autoindent
 set backspace=indent,eol,start
@@ -123,10 +127,10 @@ let g:ctrlsf_winsize = '46'
 let g:ctrlsf_position = 'right'
 
 let g:fzf_action = {
-      \ 'ctrl-e': 'edit',
-      \ 'ctrl-s': 'vertical split',
-      \ 'ctrl-i': 'split',
-      \ }
+            \ 'ctrl-e': 'edit',
+            \ 'ctrl-s': 'vertical split',
+            \ 'ctrl-i': 'split',
+            \ }
 
 let g:chat_gpt_model = 'gpt-4o-mini'
 let g:chat_gpt_max_tokens=2000
@@ -145,6 +149,7 @@ let g:goyo_width  = 120
 let g:goyo_height = 97
 let g:goyo_linenr = 0
 
+set completeopt=menuone,noinsert,noselect
 let g:lsp_semantic_enabled                             = 0
 let g:lsp_use_native_client                            = 1
 let g:lsp_diagnostics_enabled                          = 1
@@ -157,7 +162,7 @@ let g:lsp_diagnostics_highlights_delay                 = 200
 let g:lsp_diagnostics_highlights_insert_mode_enabled   = 1
 let g:lsp_diagnostics_signs_enabled                    = 1
 let g:lsp_diagnostics_signs_delay                      = 200
-let g:lsp_diagnostics_signs_insert_mode_enabled        = 1
+let g:lsp_diagnostics_signs_insert_mode_enabled        = 0
 let g:lsp_diagnostics_virtual_text_enabled             = 0
 let g:lsp_hover_ui                                     = 'float'
 let g:lsp_float_max_width                              = 119
@@ -167,42 +172,42 @@ let g:lsp_log_verbose                                  = 0
 let g:lsp_log_file                                     = expand('~/.vim-lsp.log')
 
 let g:lsp_settings = {
-    \ 'pylsp': {
-    \   'configurationSources': ['flake8'],
-    \   'plugins': {
-    \     'ruff': { 'enabled': v:true },
-    \     'flake8': { 'enabled': v:true }
-    \   }
-    \ },
-    \ 'ruff': {
-    \   'disabled': 1
-    \ },
-    \}
+            \ 'pylsp': {
+            \   'configurationSources': ['flake8'],
+            \   'plugins': {
+            \     'ruff': { 'enabled': v:true },
+            \     'flake8': { 'enabled': v:true }
+            \   }
+            \ },
+            \ 'ruff': {
+            \   'disabled': 1
+            \ },
+            \}
 
-autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
-    \ 'name': 'buffer',
-    \ 'allowlist': ['*'],
-    \ 'completor': function('asyncomplete#sources#buffer#completor'),
-    \ 'config': {
-    \    'max_buffer_size': 100000,
-    \  },
-    \ }))
+" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
+"             \ 'name': 'buffer',
+"             \ 'allowlist': ['*'],
+"             \ 'completor': function('asyncomplete#sources#buffer#completor'),
+"             \ 'config': {
+"             \    'max_buffer_size': 100000,
+"             \  },
+"             \ }))
 
-autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#file#get_source_options({
-    \ 'name': 'file',
-    \ 'allowlist': ['*'],
-    \ 'priority': 10,
-    \ 'completor': function('asyncomplete#sources#file#completor')
-    \ }))
+" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#file#get_source_options({
+"             \ 'name': 'file',
+"             \ 'allowlist': ['*'],
+"             \ 'priority': 10,
+"             \ 'completor': function('asyncomplete#sources#file#completor')
+"             \ }))
 
-autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#omni#get_source_options({
-    \ 'name': 'omni',
-    \ 'allowlist': ['*'],
-    \ 'completor': function('asyncomplete#sources#omni#completor'),
-    \ 'config': {
-    \   'show_source_kind': 1,
-    \ },
-    \ }))
+" autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#omni#get_source_options({
+"             \ 'name': 'omni',
+"             \ 'allowlist': ['*'],
+"             \ 'completor': function('asyncomplete#sources#omni#completor'),
+"             \ 'config': {
+"             \   'show_source_kind': 1,
+"             \ },
+"             \ }))
 
 let g:navigation_state_index = 0
 let g:navigation_states = ['Buffer', 'Location', 'Colorscheme', 'Quickfix']
@@ -218,22 +223,21 @@ let NERDTreeWinSize = 31
 
 function! ColorschemeGetNext()
     let idx = index(g:colors, g:colors_name)
-        return (idx + 1 >= len(g:colors) ? g:colors[0] : g:colors[idx + 1])
+    return (idx + 1 >= len(g:colors) ? g:colors[0] : g:colors[idx + 1])
 endfunction
 
 function! ColorschemeGetPrevious()
     let idx = index(g:colors, g:colors_name)
-        return (idx - 1 < 0 ? g:colors[-1] : g:colors[idx - 1])
+    return (idx - 1 < 0 ? g:colors[-1] : g:colors[idx - 1])
 endfunction
 
 function! ColorschemeTweak()
     highlight String                  cterm=italic term=italic
     highlight Comment                 cterm=italic term=italic
-    highlight Normal                  guibg=NONE
-    highlight vertsplit               guibg=NONE guifg=NONE
-    highlight signcolumn              guibg=NONE ctermbg=NONE
-    highlight cursorline              cterm=underline guibg=NONE
-    highlight colorcolumn             guibg=Grey23
+    " highlight vertsplit             guibg=NONE guifg=NONE
+    " highlight signcolumn            guibg=NONE ctermbg=NONE
+    highlight cursorline              cterm=underline
+    " highlight colorcolumn           guibg=Grey23
 
     highlight LspWarningHighlight     cterm=underline guifg=yellow ctermul=yellow
     highlight LspWarningText          guibg=NONE guifg=yellow
@@ -248,53 +252,53 @@ endfunction
 
 
 function! s:StartTerm(opts, cmd) abort
-  let l:default_opts = #{
-        \ cwd: getcwd(),
-        \ term_finish: 'close',
-        \ env: #{
-        \   SKIP_SSH_KEY_LOADING: '1',
-        \   SKIP_CHECK_GIT_STATUSES: '1',
-        \ }
-        \ }
+    let l:default_opts = #{
+                \ cwd: getcwd(),
+                \ term_finish: 'close',
+                \ env: #{
+                \   SKIP_SSH_KEY_LOADING: '1',
+                \   SKIP_CHECK_GIT_STATUSES: '1',
+                \ }
+                \ }
 
-  return term_start(a:cmd, extend(l:default_opts, a:opts))
+    return term_start(a:cmd, extend(l:default_opts, a:opts))
 endfunction
 
 function! CreateVerticalTermWithGitDiffStaged() abort
-  let width = float2nr(&columns * 0.6)
+    let width = float2nr(&columns * 0.6)
 
-  botright vsplit
-  execute 'vertical resize ' .. width
+    botright vsplit
+    execute 'vertical resize ' .. width
 
-  call s:StartTerm(#{ curwin: 1 }, 'git diff --staged')
+    call s:StartTerm(#{ curwin: 1 }, 'git diff --staged')
 endfunction
 
 function! CreateVerticalTerm() abort
-  let width = float2nr(&columns * 0.4)
+    let width = float2nr(&columns * 0.4)
 
-  botright vsplit
-  execute 'vertical resize ' .. width
+    botright vsplit
+    execute 'vertical resize ' .. width
 
-  call s:StartTerm(#{ curwin: 1 }, &shell)
+    call s:StartTerm(#{ curwin: 1 }, &shell)
 endfunction
 
 function! CreateFloatingTerm() abort
-  let width = float2nr(&columns * 0.8)
-  let height = float2nr(&lines * 0.8)
+    let width = float2nr(&columns * 0.8)
+    let height = float2nr(&lines * 0.8)
 
-  let col = (&columns - width) / 2
-  let line = (&lines - height) / 2
+    let col = (&columns - width) / 2
+    let line = (&lines - height) / 2
 
-  let buf = s:StartTerm(#{ hidden: 1 }, &shell)
+    let buf = s:StartTerm(#{ hidden: 1 }, &shell)
 
-  call popup_create(buf, #{
-        \ title: ' Terminal ',
-        \ line: line,
-        \ col: col,
-        \ minwidth: width,
-        \ minheight: height,
-        \ border: [],
-        \ })
+    call popup_create(buf, #{
+                \ title: ' Terminal ',
+                \ line: line,
+                \ col: col,
+                \ minwidth: width,
+                \ minheight: height,
+                \ border: [],
+                \ })
 endfunction
 
 function! QuickNavCycleState(direction)
@@ -310,16 +314,35 @@ endfunction
 function! Format()
     let l:filetype = &filetype
 
-    echo "Formatting code."
+    echo "Formatting code..."
 
     if l:filetype == "javascript"
-        execute "Prettier"
+        call Prettier()
     elseif l:filetype == "html"
-        execute "Prettier"
+        call Prettier()
     elseif l:filetype == "css"
-        execute "Prettier"
+        call Prettier()
+    elseif l:filetype == "vim"
+        let l:view = winsaveview()
+        normal! gg=G
+        call winrestview(l:view)
     else
         execute "LspDocumentFormat"
+    endif
+endfunction
+
+function Prettier()
+    write
+
+    if executable('prettier')
+        let l:output = system('prettier --write ' . shellescape(expand('%:p')))
+        if v:shell_error
+            echoerr l:output
+        else
+            edit!
+        endif
+    else
+        echo "Prettier is not installed or not in '$PATH'"
     endif
 endfunction
 
@@ -361,8 +384,8 @@ function! s:quicknav_update_state()
         nnoremap <silent> <c-j> <cmd>lprev!<CR>
         nnoremap <silent> <c-k> <cmd>lnext!<CR>
     elseif state_name == 'Colorscheme'
-        nnoremap <silent> <c-k> :execute "colorscheme " .. ColorschemeGetNext()<CR>
-        nnoremap <silent> <c-j> :execute "colorscheme " .. ColorschemeGetPrevious()<CR>
+        nnoremap <silent> <c-k> <Cmd>execute "colorscheme " .. ColorschemeGetNext()<CR><Cmd>redraw \| echo g:colors_name<CR>
+        nnoremap <silent> <c-j> <Cmd>execute "colorscheme " .. ColorschemeGetPrevious()<CR><Cmd>redraw \| echo g:colors_name<CR>
     endif
 endfunction
 
@@ -383,12 +406,13 @@ command! Q quit
 " autocmd QuickFixCmdPost *grep* cwindow
 
 augroup dockerfile_ft
-  autocmd!
-  autocmd BufRead,BufNewFile *Dockerfile* setfiletype dockerfile
+    autocmd!
+    autocmd BufRead,BufNewFile *Dockerfile* setfiletype dockerfile
 augroup END
 
-augroup ColorSchemeTriggers
+augroup ColorschemeTriggers
     autocmd!
+    autocmd VimEnter * call ColorschemeTweak()
     autocmd ColorScheme * call ColorschemeTweak()
     autocmd VimLeavePre * call s:colorscheme_save_current()
     autocmd User GoyoLeave nested call ColorschemeTweak()
@@ -421,9 +445,11 @@ nnoremap                T          <cmd>call CreateFloatingTerm()<CR>
 nnoremap                Y          <cmd>call CreateVerticalTermWithGitDiffStaged()<CR>
 nnoremap                <c-w>t     <cmd>call CreateVerticalTerm()<CR>
 nnoremap                <c-w>m     <cmd>MarkdownPreview<cr>
-nnoremap                <c-e>      <cmd>!cat % \| less -R<cr>:redraw!<cr>
+nnoremap                <c-e>      <cmd>echo "Using make main"<bar>make main<cr>
 nnoremap                <c-f>      <cmd>Files<cr>
 nnoremap                <c-g>      :CtrlSF<space>
+vmap                    <leader>g  <Plug>CtrlSFVwordExec
+nmap                    <leader>g  <Plug>CtrlSFCwordExec
 nnoremap                <c-h>      <cmd>set hlsearch!<cr>
 nnoremap                <c-j>      <cmd>bprev!<CR>
 nnoremap                <c-k>      <cmd>bnext!<CR>
@@ -435,8 +461,8 @@ nnoremap                <c-x>      <plug>(lsp-hover-preview)
 nnoremap                <c-x>      <plug>(lsp-hover-float)
 nnoremap                <c-a>      <cmd>call Format()<cr>
 nnoremap                <leader>k  K
-nnoremap                <silent> J <cmd>LspPreviousDiagnostic<cr>
-nnoremap                <silent> K <cmd>LspNextDiagnostic<cr>
+nnoremap                <silent>J  <cmd>LspPreviousDiagnostic<cr>
+nnoremap                <silent>K  <cmd>LspNextDiagnostic<cr>
 nnoremap                <silent>L  <cmd>LspCodeAction<cr>
 nnoremap                <silent>X  <cmd>LspDefinition<cr>
 
