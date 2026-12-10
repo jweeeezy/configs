@@ -64,5 +64,8 @@ source ~/.bashrc || true
 # Install uv + Ruff + Pylsp
 echo "Installing uv ..."
 pipx install uv
+pipx install python-lsp-server
+pipx inject python-lsp-server python-lsp-ruff
+pipx inject python-lsp-server pylsp-mypy
 
 echo "Check out lsp.vim for additional dependencies!"

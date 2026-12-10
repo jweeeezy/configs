@@ -171,6 +171,19 @@ let g:lsp_preview_keep_focus                           = 0
 let g:lsp_log_verbose                                  = 0
 let g:lsp_log_file                                     = expand('~/.vim-lsp.log')
 
+let g:lsp_settings = {
+            \   'pylsp': {
+            \         'configurationSources': ['flake8'],
+            \         'plugins': {
+            \           'ruff': { 'enabled': v:true },
+            \           'flake8': { 'enabled': v:true }
+            \         }
+            \       },
+            \   'ruff': {
+            \     'disabled': 1
+            \   },
+            \}
+
 autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
             \ 'name': 'buffer',
             \ 'allowlist': ['*'],
