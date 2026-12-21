@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# Create private and work project folders
+WORK_DIR="work"
+PRIVATE_DIR="private"
+mkdir -p ~/$WORK_DIR
+mkdir -p ~/$PRIVATE_DIR
+
 # Update system packages
 echo "Updating System Packages..."
 sudo apt-get update -y && sudo apt-get upgrade -y
@@ -37,12 +43,14 @@ cd ~/.vim/bundle \
 # Generate ssh Key for Github
 echo "Generating SSH Key for Github Authorization..."
 read -rp "Enter your Github Mail address: " mail_address
-ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/github
+mkdir -p ~/.ssh/github/
+ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/github/github-key
 
 # Generate ssh Key for Work
 echo "Generating SSH Key for Github Authorization..."
 read -rp "Enter your Work Mail address: " mail_address
-ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/work
+mkdir -p ~/.ssh/$WORK_DIR/
+ssh-keygen -t rsa -b 4096 -C "$mail_address" -f ~/.ssh/work/work-key
 
 # Install Node Version Manager and latest node
 echo "Installing Node Version Manager..."
