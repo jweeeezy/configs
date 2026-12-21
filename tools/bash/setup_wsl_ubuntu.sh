@@ -20,7 +20,8 @@ sudo apt-get install -y \
     ack \
     python3-pip \
     golang-go \
-    jq
+    jq \
+    vim-gtk3
 
 # Install Configs Repository (Dotfiles, Bash Scripts)
 echo "Installing Config Repository including .dotfiles and Bash scripts..."
